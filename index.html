@@ -172,15 +172,16 @@ section{padding:6rem 5%;position:relative;}
 .hero-title-wrap{margin-bottom:2rem;animation:fadeUp 0.7s 0.1s ease both;}
 .hero-line1{
   font-family:'Nexa',sans-serif;
-  font-size:clamp(2.6rem,6.5vw,6.2rem);
-  font-weight:900;color:#fff;line-height:0.95;
-  display:block;letter-spacing:-2.5px;text-transform:uppercase;
+  font-size:clamp(2rem,4.2vw,4rem);
+  font-weight:900;color:#fff;line-height:1;
+  display:block;letter-spacing:-1.5px;text-transform:uppercase;
 }
 .hero-line2{
   font-family:'Nexa',sans-serif;font-style:italic;
-  font-size:clamp(2.6rem,6.5vw,6.2rem);
-  font-weight:900;line-height:0.95;display:block;
-  letter-spacing:-2.5px;min-height:1em;text-transform:uppercase;
+  font-size:clamp(2rem,4.2vw,4rem);
+  font-weight:900;line-height:1;display:block;
+  letter-spacing:-1.5px;min-height:1em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;
   background:linear-gradient(135deg,#A5B4FC 0%,#818CF8 40%,#4338CA 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
@@ -2091,9 +2092,11 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/Dev/sw.js')
   function injectChevron(btn){
     if(btn.querySelector('.btn-label')) return; // already done
     if(btn.id === 'darkToggle') return;         // skip icon-only buttons
+    if(btn.id === 'f-btn') return;              // skip form submit (too big)
     if(btn.classList.contains('ps-btn')) return; // skip pricing tabs
     if(btn.classList.contains('lang-btn')) return;
     if(btn.classList.contains('pwa-dismiss')) return;
+    if(btn.querySelector('.arrow')) return;      // skip buttons that already have an arrow
 
     const html = btn.innerHTML.trim();
     btn.innerHTML = `<span class="btn-label">${html}</span><i class="btn-chevron">${CHEVRON_SVG}</i>`;
