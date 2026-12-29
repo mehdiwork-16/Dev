@@ -219,6 +219,29 @@ section{padding:6rem 5%;position:relative;}
 }
 .hero-stat-desc strong{color:#fff;font-weight:700;}
 
+/* RIGHT — PHOTO + SERVICES (static) */
+.hero-panel{
+  width:100%;max-width:480px;margin:0 auto;border-radius:24px;overflow:hidden;
+  background:#13162B;border:1px solid rgba(255,255,255,0.12);
+  box-shadow:0 24px 70px rgba(11,13,28,0.5);
+}
+.hero-panel-photo{height:250px;background:linear-gradient(135deg,#1a1a3a,#4338CA);position:relative;}
+.hero-panel-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;}
+.hero-panel-photo::after{content:'';position:absolute;inset:0;background:#4338CA;mix-blend-mode:color;opacity:0.55;}
+.hero-services{list-style:none;padding:0.5rem 1.4rem 0.7rem;}
+.hero-services li+li{border-top:1px solid rgba(255,255,255,0.09);}
+.hero-services a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.85rem 0;color:#fff;font-weight:700;font-size:0.95rem;transition:color 0.3s ease;}
+.hero-services a:hover,.hero-services a:focus-visible{color:#A5B4FC;}
+.hero-services a:active{color:#818CF8;}
+.hero-services .go{color:#A5B4FC;}
+body.rtl .hero-services .go{transform:scaleX(-1);}
+@media(min-width:1025px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) clamp(300px,28vw,400px);gap:2.5rem;}
+  .hero-line1,.hero-line2{font-size:clamp(2rem,3.2vw,3.2rem);}
+  .hero-line2{height:1.25em;}
+}
+@media(max-width:1024px){.hero-grid{gap:3rem;}}
+
 /* Nav override on dark hero */
 nav{background:rgba(11,13,28,0.6)!important;backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08)!important;}
 .logo{color:#fff!important;}
@@ -927,6 +950,17 @@ body.rtl .flip-title-ar{display:none;}
     </div>
   </div>
 
+  <div class="hero-right">
+    <div class="hero-panel">
+      <div class="hero-panel-photo"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&q=85" alt="" onerror="this.remove()"/></div>
+      <ul class="hero-services">
+        <li><a href="#services"><span data-i18n="svc_web_title">Création de Sites Web</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="#services"><span data-i18n="svc_social_title">Gestion Réseaux Sociaux</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="#services"><span data-i18n="svc_ads_title">Marketing Digital &amp; Ads</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a href="#services"><span data-i18n="svc_brand_title">Identité Visuelle</span><span class="go" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </div>
   </div>
 </section>
 
