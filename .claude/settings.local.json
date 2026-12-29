@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(not exist *)",
+      "Bash(npm --version)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Read(//c//**)",
+      "PowerShell(Get-Command node -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command npx -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command python -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command npx -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) -split \";\" | Where-Object { $_ -match \"node|npm\" })",
+      "PowerShell($pythonPath = \\(Get-Command python -ErrorAction SilentlyContinue\\).Source; $pythonPath; python --version 2>&1)",
+      "PowerShell(where.exe py 2>$null; where.exe powershell 2>$null; $PSVersionTable.PSVersion)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(git commit -m 'fix: form crash — f-budget field removed from HTML but still read in JS *)",
+      "Bash(git commit -m 'fix: network-first SW strategy — GitHub Pages always shows latest version *)",
+      "Bash(git commit *)",
+      "WebFetch(domain:app.base44.com)"
+    ]
+  }
+}
