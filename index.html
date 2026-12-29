@@ -134,31 +134,185 @@ section{padding:6rem 5%;position:relative;}
 .btn-ghost .btn-chevron{background:var(--accent-soft);color:var(--accent);}
 
 /* ═══ HERO ═══ */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding-top:calc(64px + 3rem);padding-bottom:3rem;background:linear-gradient(145deg,#FAFBFF 0%,#EDEDFF 45%,#E5F4FF 100%);overflow:hidden;}
-.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-.hero-bg-dot{position:absolute;inset:0;background-image:radial-gradient(rgba(67,56,202,0.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse 70% 70% at 70% 50%,black,transparent);}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;pointer-events:none;animation:blobPulse 12s ease-in-out infinite;}
-.b1{width:500px;height:500px;background:var(--accent);top:-15%;right:-5%;animation-delay:0s;}
-.b2{width:320px;height:320px;background:var(--accent2);bottom:-10%;right:10%;animation-delay:4s;}
-.b3{width:200px;height:200px;background:#7C3AED;top:20%;right:40%;animation-delay:8s;}
-@keyframes blobPulse{0%,100%{transform:scale(1)translate(0,0);}50%{transform:scale(1.06)translate(-10px,12px);}}
+/* ═══ HERO V2 — EDITORIAL DARK (Bili-inspired) ═══ */
+.hero{
+  position:relative;min-height:100vh;
+  padding:calc(64px + 2rem) 3% 2rem;
+  background:#0B0D1C;color:#fff;overflow:hidden;
+  border-radius:0 0 32px 32px;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.hero-bg-dot{position:absolute;inset:0;background-image:radial-gradient(rgba(129,140,248,0.09) 1px,transparent 1px);background-size:26px 26px;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.6;pointer-events:none;animation:blobPulse 12s ease-in-out infinite;}
+.b1{width:620px;height:620px;background:#4338CA;top:-20%;right:-10%;animation-delay:0s;}
+.b2{width:420px;height:420px;background:#7C3AED;bottom:-15%;right:20%;animation-delay:4s;opacity:0.5;}
+.b3{width:280px;height:280px;background:#0EA5E9;top:30%;right:55%;animation-delay:8s;opacity:0.35;}
+@keyframes blobPulse{0%,100%{transform:scale(1)translate(0,0);}50%{transform:scale(1.1)translate(-14px,16px);}}
 
-.hero-left{position:relative;z-index:1;padding-left:5%;}
-.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--surface);border:1px solid var(--line2);padding:0.38rem 1rem;border-radius:100px;font-size:0.74rem;font-weight:600;color:var(--accent);box-shadow:var(--sh);margin-bottom:1.8rem;animation:slideDown 0.6s ease both;}
-.bdot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite;}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:2rem;align-items:center;
+  min-height:calc(100vh - 220px);max-width:1400px;margin:0 auto;
+}
+
+/* LEFT */
+.hero-left{position:relative;z-index:2;padding-left:2%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.55rem;
+  background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.14);
+  padding:0.5rem 1.1rem;border-radius:100px;
+  font-size:0.72rem;font-weight:700;color:#C7D2FE;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:1.6rem;animation:slideDown 0.6s ease both;
+}
+.bdot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite;box-shadow:0 0 10px var(--accent);}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(1.6);}}
 @keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
-.hero-title-wrap{margin-bottom:1.3rem;animation:fadeUp 0.7s 0.1s ease both;}
-.hero-line1{font-family:'Nexa',sans-serif;font-size:clamp(2.1rem,4.5vw,3.8rem);font-weight:900;color:var(--ink);line-height:1.08;display:block;letter-spacing:-0.8px;}
-.hero-line2{font-family:'Nexa',sans-serif;font-size:clamp(2.1rem,4.5vw,3.8rem);font-weight:900;color:var(--accent);line-height:1.08;display:block;letter-spacing:-0.8px;min-height:1.15em;}
-.cursor{display:inline-block;width:3px;height:0.8em;background:var(--accent);margin-left:3px;vertical-align:text-bottom;animation:blink 1s step-end infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-.hero-desc{font-size:1.02rem;color:var(--muted);line-height:1.78;margin-bottom:0.55rem;animation:fadeUp 0.7s 0.2s ease both;}
-.hero-desc-ar{font-family:'Noto Naskh Arabic',serif;font-size:0.92rem;color:var(--muted);direction:rtl;margin-bottom:2.3rem;animation:fadeUp 0.7s 0.25s ease both;}
-.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both;}
 
-/* HERO BROWSER MOCKUP */
-.hero-right{position:relative;z-index:1;padding-right:5%;display:flex;align-items:center;justify-content:center;}
+.hero-title-wrap{margin-bottom:2rem;animation:fadeUp 0.7s 0.1s ease both;}
+.hero-line1{
+  font-family:'Nexa',sans-serif;
+  font-size:clamp(2.6rem,6.5vw,6.2rem);
+  font-weight:900;color:#fff;line-height:0.95;
+  display:block;letter-spacing:-2.5px;text-transform:uppercase;
+}
+.hero-line2{
+  font-family:'Nexa',sans-serif;font-style:italic;
+  font-size:clamp(2.6rem,6.5vw,6.2rem);
+  font-weight:900;line-height:0.95;display:block;
+  letter-spacing:-2.5px;min-height:1em;text-transform:uppercase;
+  background:linear-gradient(135deg,#A5B4FC 0%,#818CF8 40%,#4338CA 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cursor{display:inline-block;width:3px;height:0.85em;background:#A5B4FC;margin-left:3px;vertical-align:text-bottom;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:2rem;max-width:520px;animation:fadeUp 0.7s 0.2s ease both;}
+.hero-desc-ar{font-family:'Noto Naskh Arabic',serif;font-size:0.92rem;color:rgba(255,255,255,0.5);direction:rtl;margin-bottom:2rem;animation:fadeUp 0.7s 0.25s ease both;}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:3rem;animation:fadeUp 0.7s 0.3s ease both;}
+.hero-btns .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.2);}
+.hero-btns .btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4);}
+
+/* STAT CARDS (bottom of hero) */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,160px) 1fr;gap:1rem;max-width:620px;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+.hero-stat{
+  background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:1.1rem 1.3rem;
+}
+.hero-stat-num{
+  font-family:'Nexa',sans-serif;font-weight:900;
+  font-size:2rem;color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:0.3rem;
+}
+.hero-stat-lbl{font-size:0.7rem;color:rgba(255,255,255,0.6);line-height:1.3;}
+.hero-stat-desc{
+  background:transparent;padding:1rem 0;align-self:end;
+  font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;
+}
+.hero-stat-desc strong{color:#fff;font-weight:700;}
+
+/* RIGHT — PORTRAIT WITH WASH */
+.hero-right{position:relative;z-index:2;padding-right:2%;display:flex;align-items:center;justify-content:center;}
+.portrait-wrap{
+  position:relative;width:100%;max-width:540px;aspect-ratio:1/1.1;
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 100px rgba(67,56,202,0.4);
+  animation:fadeUp 0.9s 0.1s ease both;
+}
+.portrait-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  filter:contrast(1.05) brightness(0.92);
+}
+.portrait-wash{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(67,56,202,0.55) 0%,rgba(129,140,248,0.25) 40%,rgba(11,13,28,0.75) 100%);
+  mix-blend-mode:color;
+}
+.portrait-wash-2{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(11,13,28,0.5) 100%);
+}
+
+/* Floating contact card (top-right of portrait) */
+.hero-floating-card{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:rgba(23,26,46,0.85);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:1rem 1.2rem;
+  width:220px;animation:fadeUp 0.8s 0.5s ease both;z-index:3;
+}
+.hero-fc-top{
+  display:flex;align-items:center;gap:0.5rem;
+  font-size:0.66rem;color:#A5B4FC;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:0.8rem;
+}
+.hero-fc-top::before{content:'';width:7px;height:7px;background:#10B981;border-radius:50%;box-shadow:0 0 10px #10B981;animation:pulse 1.8s ease infinite;}
+.hero-fc-email{
+  font-family:'Nexa',sans-serif;font-weight:700;
+  color:#fff;font-size:0.92rem;margin-bottom:0.3rem;letter-spacing:-0.3px;
+}
+.hero-fc-sub{font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:0.9rem;}
+.hero-fc-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;background:var(--accent);color:#fff;border:none;
+  padding:0.65rem 0.9rem;border-radius:10px;font-weight:700;
+  font-size:0.78rem;cursor:pointer;transition:all 0.25s;font-family:'Nexa',sans-serif;
+}
+.hero-fc-btn:hover{background:var(--accent-hover);transform:translateY(-1px);}
+.hero-fc-btn .arr{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:0.72rem;
+}
+
+/* "DIFFERENT THINKING" sticker card (behind portrait) */
+.hero-sticker{
+  position:absolute;bottom:3rem;left:-2rem;
+  background:rgba(23,26,46,0.9);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;padding:0.9rem 1.1rem;
+  animation:fadeUp 0.8s 0.7s ease both;z-index:3;
+}
+.hero-sticker-top{font-size:0.62rem;color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.4rem;}
+.hero-sticker-top::before{content:'●';color:var(--accent);font-size:0.5rem;}
+.hero-sticker-title{font-family:'Nexa',sans-serif;font-weight:900;color:#fff;font-size:1rem;letter-spacing:-0.3px;line-height:1.2;max-width:150px;}
+
+/* Nav override on dark hero */
+nav{background:rgba(11,13,28,0.6)!important;backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08)!important;}
+.logo{color:#fff!important;}
+.logo em{color:#A5B4FC!important;}
+.nav-links a{color:rgba(255,255,255,0.6)!important;}
+.nav-links a:hover{color:#fff!important;background:rgba(255,255,255,0.08)!important;}
+.nav-links .nav-btn{background:var(--accent)!important;color:#fff!important;}
+.nav-links .nav-btn:hover{background:var(--accent-hover)!important;}
+.lang-switcher{background:rgba(255,255,255,0.06)!important;border:1px solid rgba(255,255,255,0.1)!important;}
+.lang-btn{color:rgba(255,255,255,0.6)!important;}
+.lang-btn.active{background:var(--accent)!important;color:#fff!important;}
+.dark-toggle{border-color:rgba(255,255,255,0.15)!important;color:#fff;}
+.dark-toggle:hover{border-color:var(--accent)!important;background:var(--accent-soft)!important;}
+.hamburger span{background:#fff!important;}
+
+/* CLIENT LOGOS STRIP */
+.clients-strip{
+  background:var(--bg);padding:3rem 5%;
+  display:flex;align-items:center;gap:3rem;flex-wrap:wrap;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.clients-strip-label{
+  font-size:0.75rem;font-weight:600;color:var(--muted);line-height:1.5;
+  max-width:200px;letter-spacing:0.3px;
+}
+.clients-strip-label strong{color:var(--ink);font-weight:800;}
+.clients-row{display:flex;gap:2.5rem;flex-wrap:wrap;align-items:center;}
+.client-logo{
+  font-family:'Nexa',sans-serif;font-weight:900;
+  font-size:1.5rem;color:var(--muted);letter-spacing:-0.5px;
+  opacity:0.55;transition:all 0.3s;cursor:default;position:relative;
+}
+.client-logo:hover{opacity:1;color:var(--accent);transform:translateY(-2px);}
+.client-logo::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.client-logo:hover::after{transform:scaleX(1);}
+body.dark .clients-strip{background:#0F1120;border-bottom-color:#252B4A;}
+
 .browser-wrap{position:relative;width:100%;max-width:480px;}
 .browser{background:var(--surface);border-radius:16px;box-shadow:0 30px 80px rgba(67,56,202,0.22),0 0 0 1px var(--line);overflow:hidden;animation:floatBrowser 7s ease-in-out infinite;}
 @keyframes floatBrowser{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
@@ -491,7 +645,17 @@ body.rtl .wa-float{right:auto;left:1.8rem;}
   .lang-switcher{display:none;}
   .hamburger{display:flex;}
   section{padding:4.5rem 4%;}
-  .hero{padding:calc(64px + 2.5rem) 4% 2.5rem;}
+  .hero{padding:calc(64px + 2.5rem) 4% 2.5rem;border-radius:0 0 24px 24px;}
+  .hero-grid{grid-template-columns:1fr;gap:3rem;}
+  .hero-right{display:flex;}
+  .portrait-wrap{max-width:360px;margin:0 auto;}
+  .hero-floating-card{top:0.8rem;right:0.8rem;width:180px;padding:0.8rem 1rem;}
+  .hero-sticker{left:0.5rem;bottom:1.5rem;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hero-stat-desc{display:none;}
+  .clients-strip{padding:2rem 4%;gap:1.5rem;}
+  .clients-row{gap:1.5rem;}
+  .client-logo{font-size:1.15rem;}
   .services-grid{grid-template-columns:1fr;}
   .flip-card{height:360px;}
   .flip-hint-tag::before{content:'Tap · ';}
@@ -797,83 +961,71 @@ body.rtl .flip-title-ar{display:none;}
     <div class="blob b3"></div>
   </div>
 
+  <div class="hero-grid">
   <div class="hero-left">
-    <div class="hero-badge"><div class="bdot"></div><span data-i18n="hero_badge">Agence Digitale · Algérie 🇩🇿</span></div>
-    <div class="urgency-badge"><span class="fire">🔥</span> Places limitées — <strong>2 projets disponibles ce mois</strong></div>
+    <div class="hero-badge"><div class="bdot"></div><span data-i18n="hero_badge">AGENCE DIGITALE · DEPUIS 2025</span></div>
     <div class="hero-title-wrap">
       <span class="hero-line1" data-i18n="hero_line1">On transforme votre</span>
       <span class="hero-line2" id="tw"><span class="cursor"></span></span>
     </div>
-    <p class="hero-desc" data-i18n="hero_desc">Sites web professionnels & marketing digital pour les entreprises algériennes qui veulent grandir en ligne.</p>
+    <p class="hero-desc" data-i18n="hero_desc">Notre agence crée des sites web professionnels et gère votre marketing digital — pensés pour les entreprises algériennes qui veulent dominer leur marché.</p>
     <div class="hero-btns">
-      <a href="#contact" class="btn btn-solid btn-lg"><span data-i18n="hero_btn2">Devis gratuit</span><span class="arrow">→</span></a>
-      <a href="#portfolio" class="btn btn-ghost btn-lg" data-i18n="hero_btn1">Voir nos réalisations</a>
+      <a href="#contact" class="btn btn-solid btn-lg"><span data-i18n="hero_btn2">Démarrer un projet</span><span class="arrow">→</span></a>
+      <a href="#portfolio" class="btn btn-ghost btn-lg" data-i18n="hero_btn1">Nos réalisations</a>
     </div>
-    <div class="hero-proof">
-      <div class="proof-avatars">
-        <div class="proof-avatar">KB</div>
-        <div class="proof-avatar" style="background:linear-gradient(135deg,#0EA5E9,#7C3AED)">SM</div>
-        <div class="proof-avatar" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">AT</div>
-        <div class="proof-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">FZ</div>
-        <div class="proof-avatar" style="background:linear-gradient(135deg,#7C3AED,#4338CA)">+</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-lbl">Projets livrés en Algérie & international</div>
       </div>
-      <div class="proof-text"><strong>+50 entreprises</strong> algériennes nous font déjà confiance</div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-lbl">Clients satisfaits et fidèles</div>
+      </div>
+      <div class="hero-stat-desc">
+        <strong>On transforme votre idée en résultat.</strong><br/>Stratégie, design et développement — alignés sur vos objectifs business.
+      </div>
     </div>
   </div>
 
   <div class="hero-right">
-    <div class="browser-wrap">
-      <!-- Floating badges -->
-      <div class="b-badge b-badge-1">
-        <div class="icon icon-green">✅</div>
-        <div><div style="font-size:0.64rem;color:var(--muted);font-weight:500">Site livré</div><div>en 7 jours</div></div>
+    <div class="portrait-wrap">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=900&q=85" alt="DevelopMe Agency" onerror="this.src='';this.parentElement.style.background='linear-gradient(135deg,#1a1a3a,#4338CA)'"/>
+      <div class="portrait-wash"></div>
+      <div class="portrait-wash-2"></div>
+      <div class="hero-floating-card">
+        <div class="hero-fc-top">Disponible · Nouveaux projets</div>
+        <div class="hero-fc-email">hello@developme.dz</div>
+        <div class="hero-fc-sub">+213 · Alger · Krakow</div>
+        <a href="#contact" class="hero-fc-btn">
+          <span>CONTACTEZ-NOUS</span>
+          <span class="arr">↗</span>
+        </a>
       </div>
-      <div class="b-badge b-badge-2">
-        <div class="icon icon-blue">📈</div>
-        <div><div style="font-size:0.64rem;color:var(--muted);font-weight:500">Croissance</div><div>+127 visites/jour</div></div>
-      </div>
-      <div class="b-badge b-badge-3">
-        <div class="icon icon-purple">⭐</div>
-        <div><div style="font-size:0.64rem;color:var(--muted);font-weight:500">Clients</div><div>100% satisfaits</div></div>
-      </div>
-
-      <!-- Browser mockup -->
-      <div class="browser">
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">developme.dz/votre-projet</div>
-        </div>
-        <div class="browser-screen">
-          <div class="mini-nav">
-            <div class="mini-logo"></div>
-            <div class="mini-nav-links">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-          <div class="mini-hero">
-            <div class="mini-h1-line" style="width:75%"></div>
-            <div class="mini-h1-line accent"></div>
-            <div class="mini-body-lines">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="mini-btns-row">
-              <span></span><span></span>
-            </div>
-          </div>
-          <div class="mini-cards-row">
-            <div class="mini-card"><div class="mini-card-icon"></div><div class="mini-card-lines"><span></span><span></span></div></div>
-            <div class="mini-card"><div class="mini-card-icon" style="background:rgba(14,165,233,0.1)"></div><div class="mini-card-lines"><span></span><span></span></div></div>
-            <div class="mini-card"><div class="mini-card-icon" style="background:rgba(16,185,129,0.1)"></div><div class="mini-card-lines"><span></span><span></span></div></div>
-          </div>
-        </div>
+      <div class="hero-sticker">
+        <div class="hero-sticker-top">Different thinking</div>
+        <div class="hero-sticker-title">Stratégie, design & code</div>
       </div>
     </div>
   </div>
-
-  <div class="scroll-cue" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
-    <div class="scroll-line"></div><span>Scroll</span>
   </div>
 </section>
+
+<!-- CLIENT LOGOS STRIP -->
+<div class="clients-strip">
+  <div class="clients-strip-label">
+    <strong>Projets livrés avec</strong><br/>
+    des entreprises ambitieuses
+  </div>
+  <div class="clients-row">
+    <span class="client-logo">ebony</span>
+    <span class="client-logo">luxury rent</span>
+    <span class="client-logo">hamdani</span>
+    <span class="client-logo">naturalgérie</span>
+    <span class="client-logo">sourire+</span>
+    <span class="client-logo">developme</span>
+  </div>
+</div>
 
 <!-- MARQUEE BAND -->
 <div class="marquee-band">
